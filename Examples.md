@@ -1,17 +1,16 @@
-# Sample Usage
  * [verify](#verify)
  * [fields filtering](#fields-filtering)
  * [subtree inclusion](#subtree-inclusion)
  * [combine prev two](#combine-both-include-and-fields)
  * [batch processing](#batch-processing)
 
-## build and run
+# build and run
 ```shell
 $ ./gradlew build
 $ java -jar samples/build/libs/samples.jar
 ```
 
-## verify
+# verify
 initial request is:
 ```shell
 $ curl -s "http://localhost:8080/groups" | python -mjson.tool
@@ -35,7 +34,7 @@ $ curl -s "http://localhost:8080/groups" | python -mjson.tool
 ]
 ```
 
-### fields filtering
+## fields filtering
 inspired by http://jsonapi.org/format/#fetching-sparse-fieldsets
 
 let's filter some fields out:
@@ -81,7 +80,7 @@ $ curl -s "http://localhost:8080/groups?fields=-title" | python -mjson.tool
 ]
 ```
 
-### subtree inclusion
+## subtree inclusion
 inspired by http://jsonapi.org/format/#fetching-includes
 
 another example is extending our flat model with "element" attribute:
@@ -145,7 +144,7 @@ $ curl -s "http://localhost:8080/groups?include=users" | python -mjson.tool
 ]
 ```
 
-### combine both ?include and ?fields
+## combine both ?include and ?fields
 and now it is time to combine previous solutions:
 ```shell
 $ curl -s "http://localhost:8080/groups?include=users&fields=id,title,users,name" | python -mjson.tool
@@ -183,8 +182,8 @@ $ curl -s "http://localhost:8080/groups?include=users&fields=id,title,users,name
 ]
 ```
 
-## batch processing
-more complex example demonstrates how to query several endpoints with single request
+# batch processing
+a more complex example demonstrates how to query several endpoints with a single request
 ```shell
 curl -s -X POST
     --url http://localhost:8080/batch
