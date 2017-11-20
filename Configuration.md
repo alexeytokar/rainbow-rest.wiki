@@ -1,6 +1,4 @@
-# Configuration
-
-## RainbowRestWebFilter
+# RainbowRestWebFilter
 If you want to override default names of params for fields filtering and inclusion, you could  provide new names via init-params in web.xml
 ```
 <filter>
@@ -25,4 +23,4 @@ After this your URLs will look like:
 ```
 
 
-## RainbowRestBatchFilter
+# RainbowRestBatchFilter
